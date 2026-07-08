@@ -1,26 +1,69 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: #0a0a0f;
+  --color-foreground: #e8e8e8;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--color-sidebar-border);
+  --color-sidebar-border: #16213e;
+  --color-sidebar-accent-foreground: #e8e8e8;
+  --color-sidebar-accent: #0f3460;
+  --color-sidebar-foreground: #a0a0a0;
+  --color-sidebar-background: #0f0f1a;
+  --color-sidebar-primary-foreground: #ffffff;
+  --color-sidebar-primary: #0f3460;
+  --color-chart-5: #636e72;
+  --color-chart-4: #ffd93d;
+  --color-chart-3: #4ecdc4;
+  --color-chart-2: #45b7d1;
+  --color-chart-1: #ff6b6b;
+  --color-card: #1a1a2e;
+  --color-card-foreground: #e8e8e8;
+  --color-popover: #1a1a2e;
+  --color-popover-foreground: #e8e8e8;
+  --color-primary: #0f3460;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #16213e;
+  --color-secondary-foreground: #e8e8e8;
+  --color-muted: #16213e;
+  --color-muted-foreground: #718096;
+  --color-accent: #16213e;
+  --color-accent-foreground: #e8e8e8;
+  --color-destructive: #e94560;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #16213e;
+  --color-input: #16213e;
+  --color-ring: #0f3460;
+  --radius: 0.625rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--color-border);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+::-webkit-scrollbar-thumb {
+  background: #16213e;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0f3460;
+}
+
+.recharts-tooltip-wrapper {
+  z-index: 100 !important;
 }

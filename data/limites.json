@@ -1,0 +1,10 @@
+{
+  "global": 50000,
+  "buckets": { "Amex": 30000, "Nu": 20000 },
+  "porCategoria": {
+    "Alimentos": 12000, "Transporte": 3000, "Tecnología/Compras": 5000,
+    "Salud": 5000, "Educación/Hijos": 10000, "Servicios": 8000,
+    "Vivienda": 5000, "Viajes": 5000, "Suscripciones": 2000,
+    "Deuda": 5000, "Otros": 3000
+  }
+}

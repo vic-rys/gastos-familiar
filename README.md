@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 💸 Gastos Familiares — Dashboard Financiero
 
-## Getting Started
+Dashboard web en tiempo real para el control de gastos familiares, conectado a Notion. Diseñado para la familia Reyes (Victor & Nubia) con enfoque analítico para mantener el gasto mensual dentro de una meta de **$50,000 MXN**.
 
-First, run the development server:
+## ✨ Características
+
+- **📊 Dashboard live** — Datos actualizados cada 30s desde Notion (SWR polling)
+- **🎯 Meta por buckets** — $30,000 AMEX + $20,000 Nu "Restante de mes"
+- **🔍 Bypass de gastos atípicos** — Excluye gastos no recurrentes (InsigniaLife anual, inscripciones, etc.) para ver el gasto "real"
+- **🧠 Análisis financiero** — Proyección a fin de mes, recomendaciones automáticas, detección de gastos atípicos
+- **📅 Multi-periodo** — Auto-descubre bases de datos de Notion por mes (crea "💸 Gastos de Agosto 2026" y aparece solo)
+- **📈 Gráficas** — Acumulado vs límite, dona por categoría, barras por día (Victor vs Nubia)
+- **🔐 Autenticación** — Login por usuario/contraseña (Victor y Nubia)
+- **📱 Responsive** — Funciona en móvil y escritorio
+
+## 🏗️ Stack
+
+- **Next.js 16** (App Router) + React 19
+- **Tailwind CSS 4** + shadcn/ui
+- **Recharts** — gráficas
+- **NextAuth v5** — autenticación
+- **SWR** — data fetching + polling
+- **Notion REST API** — fuente de datos
+
+## 🚀 Setup local
 
 ```bash
+npm install
+cp .env.example .env.local   # completa las variables
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Variables de entorno (`.env.local`)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+NOTION_API_KEY=ntn_xxxxx          # Token de integración de Notion
+AUTH_SECRET=xxxxx                 # openssl rand -base64 32
+AUTH_TRUST_HOST=true
+NEXTAUTH_URL=http://localhost:3000
+```
 
-## Learn More
+> ⚠️ Recuerda compartir cada base de datos de Notion con tu integración (menú `...` → `Connect to`).
 
-To learn more about Next.js, take a look at the following resources:
+## 👤 Usuarios
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Definidos en `src/lib/auth.ts` (hashes bcrypt). Para cambiar contraseñas:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+node -e "require('bcryptjs').hash('NUEVA_PASS', 10).then(console.log)"
+```
 
-## Deploy on Vercel
+Pega el hash resultante en el campo `passwordHash` del usuario.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📂 Estructura
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+├── app/
+│   ├── page.tsx              # Dashboard (periodo más reciente)
+│   ├── mes/[periodo]/        # Dashboard por mes específico
+│   ├── analisis/             # 🧠 Centro de análisis financiero
+│   ├── general/              # Comparativa entre meses
+│   ├── config/               # Meta, buckets y límites
+│   ├── login/                # Autenticación
+│   └── api/                  # gastos, periodos, limites, exclusiones, auth
+├── lib/
+│   ├── notion.ts             # Cliente Notion + auto-discovery de periodos
+│   ├── analisis.ts           # Motor financiero (buckets, proyección, recomendaciones)
+│   ├── limites.ts            # Persistencia de meta/buckets
+│   ├── exclusiones.ts        # Persistencia de bypass por periodo
+│   └── auth.ts               # NextAuth config
+├── components/dashboard/     # KPIs, gráficas, buckets, tabla, alertas
+├── components/layout/        # Sidebar, Header
+├── hooks/                    # useGastos, usePeriodos, useLimites, useExclusiones
+└── types/                    # Tipos + colores de categorías
+```
+
+## 🧮 Lógica financiera
+
+- **Gasto bruto** — Suma de todos los gastos del periodo
+- **Gasto neto (real)** — Bruto menos los gastos excluidos (bypass)
+- **Buckets** — El gasto neto se reparte por cuenta (AMEX / Nu) contra sus límites
+- **Proyección** — Extrapolación lineal del ritmo diario a fin de mes
+- **Recomendaciones** — Generadas según % de meta, proyección y estado de buckets
+
+## 📝 Datos persistidos localmente (`data/`)
+
+- `limites.json` — Meta global, buckets, límites por categoría
+- `exclusiones.json` — IDs de gastos excluidos por periodo
+
+> Para producción, considera migrar estos a una base de datos.
+
+---
+
+Hecho con ❤️ para la familia Reyes.
