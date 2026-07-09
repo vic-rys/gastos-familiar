@@ -110,3 +110,20 @@ export async function getGastosBySlug(slug: string) {
   const gastos = await getGastos(periodo.databaseId);
   return { periodo, gastos };
 }
+
+export async function updateGastoProperties(pageId: string, updates: { cuenta?: string, categoria?: string, titular?: string }) {
+  const properties: any = {};
+  if (updates.cuenta !== undefined) {
+    properties['Cuenta'] = { select: updates.cuenta === 'Sin asignar' || updates.cuenta === 'Sin categoría' ? null : { name: updates.cuenta } };
+  }
+  if (updates.categoria !== undefined) {
+    properties['Categoría'] = { select: updates.categoria === 'Sin categoría' || updates.categoria === 'Sin asignar' ? null : { name: updates.categoria } };
+  }
+  if (updates.titular !== undefined) {
+    properties['Titular'] = { select: updates.titular === 'Sin asignar' ? null : { name: updates.titular } };
+  }
+  return notionFetch(`https://api.notion.com/v1/pages/${pageId}`, {
+    method: 'PATCH',
+    body: JSON.stringify({ properties }),
+  });
+}

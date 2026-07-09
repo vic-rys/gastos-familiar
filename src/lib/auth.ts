@@ -3,7 +3,7 @@ import Credentials from 'next-auth/providers/credentials';
 import bcrypt from 'bcryptjs';
 
 const users = [
-  { id: '1', name: 'Victor', username: 'victor', passwordHash: '$2b$10$YmwzMg8oQuGZPAMhjZrsPuI3dmoU3LlTGsp0Al78IqoUquVzzZuES', telegramId: '8687229091' },
+  { id: '1', name: 'Victor', username: 'victor', passwordHash: '$2b$10$Urna1IjuI/4pGgJ8VhGJOes3/nLO3ynaG/uVgeGucimqR67lv.z6C', telegramId: '8687229091' },
   { id: '2', name: 'Nubia', username: 'nubia', passwordHash: '$2b$10$MT313tnN0/V6SPka5BrWg.SDEv/wNeWj/ot9I6UHEP6RUkRtKwxS6', telegramId: '8980477902' },
 ];
 

@@ -16,7 +16,7 @@ import GastoPorDia from "@/components/dashboard/GastoPorDia";
 import TablaGastos from "@/components/dashboard/TablaGastos";
 
 export default function DashboardView({ periodoSlug }: { periodoSlug?: string }) {
-  const { gastos, periodo, isLoading } = useGastos(periodoSlug);
+  const { gastos, periodo, isLoading, mutate } = useGastos(periodoSlug);
   const { periodos } = usePeriodos();
   const { limites } = useLimites();
   const effectiveSlug = periodoSlug || periodo?.slug;
@@ -76,7 +76,19 @@ export default function DashboardView({ periodoSlug }: { periodoSlug?: string })
             <div><CategoriaDonut gastos={gastosActivos} /></div>
           </div>
           <GastoPorDia gastos={gastosActivos} />
-          <TablaGastos gastos={gastos} excluidos={excluidos} onToggle={toggle} />
+          <TablaGastos 
+            gastos={gastos} 
+            excluidos={excluidos} 
+            onToggle={toggle} 
+            onUpdateProperties={async (ids, updates) => {
+              await fetch('/api/gastos', {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ids, ...updates })
+              });
+              mutate();
+            }}
+          />
         </main>
       </div>
     </div>
